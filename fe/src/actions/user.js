@@ -43,3 +43,47 @@ export async function addUser(
         return error.response;
     }
 }
+
+export async function getDataUserEdit(id) {
+    try {
+        const response = await axios.get(`${config.API_BASE_URL}/users/${id}`);
+        return response.data;
+    } catch (error) {
+        return error.response;
+    }
+}
+
+export async function editUser(
+    id,
+    username,
+    email,
+    password,
+    role_code,
+    updated_by,
+    dataUserRole,
+) {
+    try {
+        const response = await axios.put(`${config.API_BASE_URL}/users/${id}`, {
+            username,
+            email,
+            password,
+            role_code,
+            updated_by,
+            dataUserRole,
+        });
+        return response.data;
+    } catch (error) {
+        return error.response;
+    }
+}
+
+export async function deleteUser(id) {
+    try {
+        const response = await axios.delete(
+            `${config.API_BASE_URL}/users/${id}`,
+        );
+        return response.data;
+    } catch (error) {
+        return error.response;
+    }
+}
